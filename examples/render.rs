@@ -6,19 +6,18 @@ use bevy::{
         texture::{ImageAddressMode, ImageFilterMode, ImageSampler, ImageSamplerDescriptor},
     },
 };
+use bevy_panorbit_camera::{PanOrbitCamera, PanOrbitCameraPlugin};
 use bevy_triplanar_splatting::{
     triplanar_material::{TriplanarMaterial, ATTRIBUTE_MATERIAL_WEIGHTS},
     TriplanarMaterialPlugin,
 };
-use smooth_bevy_cameras::{controllers::fps::*, LookTransformPlugin};
 
 fn main() {
     App::new()
         .add_plugins(DefaultPlugins)
         .add_plugins(TriplanarMaterialPlugin)
         // .add_plugin(WireframePlugin::default())
-        .add_plugins(LookTransformPlugin)
-        .add_plugins(FpsCameraPlugin::default())
+        .add_plugins(PanOrbitCameraPlugin)
         .add_systems(Startup, setup)
         .add_systems(Update, (spawn_meshes, move_lights))
         .run();
@@ -74,15 +73,8 @@ fn setup(
 
     commands
         .spawn(Camera3dBundle::default())
-        .insert(FpsCameraBundle::new(
-            FpsCameraController {
-                translate_sensitivity: 8.0,
-                ..Default::default()
-            },
-            Vec3::new(12.0, 12.0, 12.0),
-            Vec3::new(0., 0., 0.),
-            Vec3::Y,
-        ));
+        .insert(PanOrbitCamera::default())
+        .insert(Transform::from_translation(Vec3::splat(12.0)).looking_at(Vec3::ZERO, Vec3::Y));
 }
 
 #[derive(Component)]
