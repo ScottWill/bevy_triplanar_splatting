@@ -23,7 +23,7 @@ features = [
 ]
 
 [dev-dependencies]
-smooth-bevy-cameras = "0.12.0"
+bevy_panorbit_camera = "0.20.1"
 bevy = "0.14.1"
 
 [[example]]
